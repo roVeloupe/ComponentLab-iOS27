@@ -62,6 +62,7 @@ enum Catalog {
             media,
             charts,
             system,
+            widgets,
             uikitControls,
             uikitContainers,
             uikitDrawing

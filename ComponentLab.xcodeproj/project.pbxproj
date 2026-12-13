@@ -35,6 +35,8 @@
 			isa = PBXGroup;
 			children = (
 				C0DE0000000000000000000F /* ComponentLab */,
+				C0DE00000000000000000018 /* ComponentLabWidgets */,
+				C0DE00000000000000000019 /* Shared */,
 				C0DE00000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +45,7 @@
 			isa = PBXGroup;
 			children = (
 				C0DE00000000000000000004 /* ComponentLab.app */,
+				C0DE00000000000000000011 /* ComponentLabWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -57,13 +60,16 @@
 				C0DE00000000000000000006 /* Sources */,
 				C0DE00000000000000000007 /* Frameworks */,
 				C0DE00000000000000000008 /* Resources */,
+				C0DE0000000000000000001A /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				C0DE0000000000000000001C /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				C0DE0000000000000000000F /* ComponentLab */,
+				C0DE00000000000000000019 /* Shared */,
 			);
 			name = ComponentLab;
 			packageProductDependencies = (
@@ -192,6 +198,8 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = ComponentLab;
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -222,6 +230,8 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = ComponentLab;
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -264,6 +274,182 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin PBXBuildFile (Widgets) */
+		C0DE0000000000000000001B /* ComponentLabWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000011 /* ComponentLabWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile (Widgets) */
+
+/* Begin PBXContainerItemProxy section */
+		C0DE0000000000000000001D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C0DE00000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0DE00000000000000000010;
+			remoteInfo = ComponentLabWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C0DE0000000000000000001A /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C0DE0000000000000000001B /* ComponentLabWidgets.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference (Widgets) */
+		C0DE00000000000000000011 /* ComponentLabWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ComponentLabWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference (Widgets) */
+
+/* Begin PBXFileSystemSynchronizedRootGroup (Widgets) */
+		C0DE00000000000000000018 /* ComponentLabWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = ComponentLabWidgets;
+			sourceTree = "<group>";
+		};
+		C0DE00000000000000000019 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup (Widgets) */
+
+/* Begin PBXNativeTarget (Widgets) */
+		C0DE00000000000000000010 /* ComponentLabWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0DE00000000000000000015 /* Build configuration list for PBXNativeTarget "ComponentLabWidgets" */;
+			buildPhases = (
+				C0DE00000000000000000012 /* Sources */,
+				C0DE00000000000000000013 /* Frameworks */,
+				C0DE00000000000000000014 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C0DE00000000000000000018 /* ComponentLabWidgets */,
+				C0DE00000000000000000019 /* Shared */,
+			);
+			name = ComponentLabWidgets;
+			packageProductDependencies = (
+			);
+			productName = ComponentLabWidgets;
+			productReference = C0DE00000000000000000011 /* ComponentLabWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget (Widgets) */
+
+/* Begin PBXTargetDependency section */
+		C0DE0000000000000000001C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0DE00000000000000000010 /* ComponentLabWidgets */;
+			targetProxy = C0DE0000000000000000001D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXSourcesBuildPhase (Widgets) */
+		C0DE00000000000000000012 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0DE00000000000000000013 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0DE00000000000000000014 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase (Widgets) */
+
+/* Begin XCBuildConfiguration (Widgets) */
+		C0DE00000000000000000016 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ComponentLabWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "ComponentLab Widgets";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.componentlab.ios27.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C0DE00000000000000000017 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ComponentLabWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "ComponentLab Widgets";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.componentlab.ios27.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration (Widgets) */
+
+/* Begin XCConfigurationList (Widgets) */
+		C0DE00000000000000000015 /* Build configuration list for PBXNativeTarget "ComponentLabWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0DE00000000000000000016 /* Debug */,
+				C0DE00000000000000000017 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList (Widgets) */
 	};
 	rootObject = C0DE00000000000000000001 /* Project object */;
 }
