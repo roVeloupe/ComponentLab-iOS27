@@ -392,7 +392,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = ComponentLabWidgets/Info.plist;
+				INFOPLIST_FILE = "Config/ComponentLabWidgets-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "ComponentLab Widgets";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -419,7 +419,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = ComponentLabWidgets/Info.plist;
+				INFOPLIST_FILE = "Config/ComponentLabWidgets-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "ComponentLab Widgets";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
