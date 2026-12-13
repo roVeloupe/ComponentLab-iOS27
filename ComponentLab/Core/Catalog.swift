@@ -64,6 +64,7 @@ enum Catalog {
             modern,
             system,
             widgets,
+            dynamicIsland,
             uikitControls,
             uikitContainers,
             uikitDrawing,
