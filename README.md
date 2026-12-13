@@ -39,7 +39,14 @@ cd build && zip -qry ComponentLab-unsigned.ipa Payload
 
 ## GitHub Actions 出 IPA
 
-推送到 `main` 或手动 `workflow_dispatch` 触发 `.github/workflows/build-ipa.yml`：
+推送到 `main` 或手动 `workflow_dispatch`，两条流水线并行：
+
+| 工作流 | Runner | SDK | 说明 |
+|---|---|---|---|
+| `build-ipa.yml` | `macos-15` | Xcode 16 / iOS 18 SDK | 保守版，`#if compiler(>=6.2)` 章节自动跳过 |
+| `build-ipa-xcode26.yml` | `macos-26` | Xcode 26.6 / iOS 26 SDK | **推荐**，编译进 Liquid Glass 章节，产物 `ComponentLab-ipa-xcode26` |
+
+流程：
 
 1. `macos-15` runner 上 `xcodebuild archive`（关闭签名）；
 2. 把 `.app` 装进 `Payload/` 打包成 `ComponentLab-unsigned.ipa`；
@@ -102,8 +109,8 @@ struct NativeWebViewDemo: View {
 | 项 | 状态 |
 |---|---|
 | 源码编写 / 括号结构检查 | 已完成（20 个 Swift 文件结构平衡检查通过） |
-| 编译 | **已通过** GitHub Actions（macos-15 / Xcode 16，`xcodebuild archive` 无错误） |
-| IPA 产物 | `ComponentLab-unsigned.ipa`，arm64，3.8 MB，含 1024 图标 |
+| 编译 | **已通过** GitHub Actions 两条流水线（Xcode 16.4 与 Xcode 26.6，`xcodebuild archive` 均无错误） |
+| IPA 产物 | `ComponentLab-unsigned.ipa`，arm64，3.98 MB，含 1024 图标与 Liquid Glass 章节 |
 | 真机运行 | **未执行**（没有设备与签名证书，未做安装验证） |
 
 如果 CI 报编译错误，按日志修 `Sections/` 下对应文件即可；工程用同步文件夹，新增文件不用改 pbxproj。
