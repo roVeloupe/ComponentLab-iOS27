@@ -109,6 +109,7 @@
 			projectRoot = "";
 			targets = (
 				C0DE00000000000000000005 /* ComponentLab */,
+				C0DE00000000000000000010 /* ComponentLabWidgets */,
 			);
 		};
 /* End PBXProject section */
