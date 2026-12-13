@@ -149,18 +149,7 @@ private struct VisualEffectLabView: View {
                 ScrollView {
                     VStack(spacing: 12) {
                         ForEach(0..<10, id: \.self) { index in
-                            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                .fill(Color.blue.opacity(0.18))
-                                .frame(height: 64)
-                                .overlay(Text("第 \(index) 行").font(.subheadline))
-                                .visualEffect { content, proxy in
-                                    let frame = proxy.frame(in: .scrollView)
-                                    let container = proxy.bounds(of: .scrollView) ?? .zero
-                                    let distance = frame.midY - container.midY
-                                    return content
-                                        .rotation3DEffect(.degrees(distance / -40), axis: (x: 1, y: 0, z: 0), perspective: 0.6)
-                                        .opacity(1 - min(abs(distance) / 600, 0.6))
-                                }
+                            VisualRow(index: index)
                         }
                     }
                     .padding(.vertical, 8)
@@ -174,6 +163,43 @@ private struct VisualEffectLabView: View {
                     .foregroundStyle(.secondary)
             }
         }
+    }
+}
+
+private struct VisualRow: View {
+    let index: Int
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: 14, style: .continuous)
+            .fill(Color.blue.opacity(0.18))
+            .frame(height: 64)
+            .overlay {
+                Text("第 \(index) 行").font(.subheadline)
+            }
+            .visualEffect { content, proxy in
+                content
+                    .rotation3DEffect(
+                        .degrees(Self.tilt(proxy)),
+                        axis: (x: 1, y: 0, z: 0),
+                        perspective: 0.6
+                    )
+                    .opacity(Self.opacity(proxy))
+            }
+    }
+
+    private static func distance(_ proxy: GeometryProxy) -> Double {
+        let rowMid = proxy.frame(in: .scrollView).midY
+        let box = proxy.bounds(of: .scrollView) ?? CGRect.zero
+        return Double(rowMid - box.midY)
+    }
+
+    private static func tilt(_ proxy: GeometryProxy) -> Double {
+        distance(proxy) / -40
+    }
+
+    private static func opacity(_ proxy: GeometryProxy) -> Double {
+        let ratio = abs(distance(proxy)) / 600
+        return 1 - min(ratio, 0.6)
     }
 }
 
