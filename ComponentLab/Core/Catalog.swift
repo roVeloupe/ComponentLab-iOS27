@@ -61,14 +61,21 @@ enum Catalog {
             gestures,
             media,
             charts,
+            modern,
             system,
             widgets,
             uikitControls,
             uikitContainers,
-            uikitDrawing
+            uikitDrawing,
+            uikitExtras,
+            ios27Inventory
         ]
         #if compiler(>=6.2)
         list.append(frontier)
+        list.append(ios26)
+        #endif
+        #if IOS27_SDK
+        list.append(ios27)
         #endif
         return list
     }
