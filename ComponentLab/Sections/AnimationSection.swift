@@ -245,16 +245,17 @@ private struct KeyframeLabView: View {
     var body: some View {
         DemoPage("KeyframeAnimator", caption: "用多条关键帧轨道组合出弹跳、位移与旋转。") {
             DemoCard("弹跳小球") {
-                keyframeAnimator(initialValue: BounceValues(), trigger: trigger) { values in
-                    Circle()
-                        .fill(Color.red.gradient)
-                        .frame(width: 70, height: 70)
-                        .scaleEffect(values.scale)
-                        .offset(y: values.y)
-                        .rotationEffect(.degrees(values.rotation))
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 160)
-                } keyframes: { _ in
+                Circle()
+                    .fill(Color.red.gradient)
+                    .frame(width: 70, height: 70)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 160)
+                    .keyframeAnimator(initialValue: BounceValues(), trigger: trigger) { content, values in
+                        content
+                            .scaleEffect(values.scale)
+                            .offset(y: values.y)
+                            .rotationEffect(.degrees(values.rotation))
+                    } keyframes: { _ in
                     KeyframeTrack(\.scale) {
                         CubicKeyframe(1.25, duration: 0.16)
                         SpringKeyframe(1.0, duration: 0.4, spring: .bouncy)
