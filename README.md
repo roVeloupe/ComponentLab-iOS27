@@ -61,14 +61,13 @@ cd build && zip -qry ComponentLab-unsigned.ipa Payload
 
 ## GitHub Actions 出 IPA
 
-推送到 `main` 或手动 `workflow_dispatch`，两条流水线并行：
+推送到 `main` 或手动 `workflow_dispatch`：
 
 | 工作流 | Runner | SDK | 说明 |
 | --- | --- | --- | --- |
-| `build-ipa.yml` | `macos-15` | Xcode 16.4 | 保守版，`#if compiler(>=6.2)` 的 iOS 26 章节自动跳过 |
-| `build-ipa-xcode26.yml` | `macos-26` | Xcode 26.6 / iOS 26 SDK | **推荐**，含 Liquid Glass、iOS 26 全章节与 Widget Extension |
+| `build-ipa-xcode26.yml` | `macos-26` | Xcode 26.6 / iOS 26.5 SDK | 编译 Liquid Glass、iOS 26 全章节与 Widget Extension |
 
-两条都会把 `.app` 装进 `Payload/` 打成 `ComponentLab-unsigned.ipa`，连同 `build-log` 一起上传 artifact。
+Runner 上可用的最高版本是 Xcode 26.6（已用 `probe-toolchain` 实测，`/Applications` 里没有 Xcode 27），因此 iOS 27 专属代码只能隔离在 `IOS27_SDK` 开关后。
 
 未签名 IPA 不能直接安装：用 Sideloadly / AltStore / TrollStore 自签，或用自己的证书重签，或直接 Xcode 跑真机。
 
@@ -90,7 +89,6 @@ cd build && zip -qry ComponentLab-unsigned.ipa Payload
 
 | 项 | 状态 |
 | --- | --- |
-| 编译（Xcode 16.4） | 通过 GitHub Actions |
 | 编译（Xcode 26.6 / iOS 26 SDK） | 通过 GitHub Actions |
 | Widget Extension 嵌入 | 已编译进 `.app/PlugIns/ComponentLabWidgets.appex` |
 | 真机运行 | **未执行**（无设备与签名证书） |
