@@ -44,15 +44,16 @@ private struct ConcentricLabView: View {
                             .fill(Color.indigo.gradient)
                             .frame(height: 180)
                             .overlay {
-                                ConcentricRectangle()
-                                    .inset(by: 12)
-                                    .fill(.white.opacity(0.28))
+                                ConcentricRectangle(corners: .concentric, isUniform: true)
+                                    .fill(Color.white.opacity(0.28))
+                                    .padding(12)
                                     .overlay {
                                         Text("ConcentricRectangle")
                                             .font(.headline)
-                                            .foregroundStyle(.white)
+                                            .foregroundStyle(Color.white)
                                     }
                             }
+                            .containerShape(.rect(cornerRadius: 28))
                     }
 
                     DemoCard("说明") {
@@ -170,9 +171,11 @@ private struct ToolbarSpacerLabView: View {
                         .foregroundStyle(.secondary)
                 }
                 .toolbar {
-                    ToolbarItemGroup(placement: .bottomBar) {
+                    ToolbarItem(placement: .bottomBar) {
                         Button {} label: { Image(systemName: "square.and.arrow.up") }
-                        ToolbarSpacer(.flexible)
+                    }
+                    ToolbarSpacer(.flexible)
+                    ToolbarItem(placement: .bottomBar) {
                         Button {} label: { Image(systemName: "ellipsis.circle") }
                     }
                 }
@@ -228,37 +231,63 @@ private struct RichTextLabView: View {
 // MARK: - Chart3D
 
 private struct Chart3DLabView: View {
+    var body: some View {
+        DemoPage("Chart3D", caption: "iOS 26 的三维图表，可拖动旋转查看。") {
+            if #available(iOS 26.0, *) {
+                DemoCard("三维曲面") {
+                    SurfaceChart()
+                        .frame(height: 300)
+                }
+                DemoCard("三维散点") {
+                    PointChart()
+                        .frame(height: 300)
+                }
+            } else {
+                ContentUnavailableView("需要 iOS 26", systemImage: "cube.transparent")
+            }
+        }
+    }
+}
+
+@available(iOS 26.0, *)
+private struct SurfaceChart: View {
+    var body: some View {
+        Chart3D {
+            SurfacePlot(x: "x", y: "y", z: "z") { x, z in
+                sin(2 * x) * cos(2 * z)
+            }
+        }
+        .chartXScale(domain: -2...2)
+        .chartYScale(domain: -1...1)
+        .chartZScale(domain: -2...2)
+    }
+}
+
+@available(iOS 26.0, *)
+private struct PointChart: View {
     private struct Sample: Identifiable {
-        let id = UUID()
+        let id: Int
         let x: Double
         let y: Double
         let z: Double
     }
 
-    private let samples: [Sample] = (0..<30).map { index in
-        Sample(
-            x: Double(index % 6) + 0.5,
-            y: Double(index / 6) + 0.5,
-            z: Double((index * 7) % 9) + 1
-        )
-    }
+    private let samples: [Sample] = [
+        Sample(id: 0, x: 1, y: 1, z: 2),
+        Sample(id: 1, x: 2, y: 1, z: 5),
+        Sample(id: 2, x: 3, y: 1, z: 3),
+        Sample(id: 3, x: 1, y: 2, z: 6),
+        Sample(id: 4, x: 2, y: 2, z: 1),
+        Sample(id: 5, x: 3, y: 2, z: 4)
+    ]
 
     var body: some View {
-        DemoPage("Chart3D", caption: "iOS 26 的三维图表，可拖动旋转查看分布。") {
-            if #available(iOS 26.0, *) {
-                DemoCard("三维散点") {
-                    Chart3D(samples) { sample in
-                        PointMark(
-                            x: .value("X", sample.x),
-                            y: .value("Y", sample.y),
-                            z: .value("Z", sample.z)
-                        )
-                    }
-                    .frame(height: 300)
-                }
-            } else {
-                ContentUnavailableView("需要 iOS 26", systemImage: "cube.transparent")
-            }
+        Chart3D(samples) { sample in
+            PointMark(
+                x: .value("X", sample.x),
+                y: .value("Y", sample.y),
+                z: .value("Z", sample.z)
+            )
         }
     }
 }
