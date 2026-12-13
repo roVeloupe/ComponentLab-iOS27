@@ -430,8 +430,8 @@ private struct TipKitLabView: View {
             }
 
             DemoCard("TipView 内联") {
-                TipView(tip) { action in
-                    labLog("TipKit", "点击了 tip 动作 \(String(describing: action.id))")
+                TipView(tip) { _ in
+                    labLog("TipKit", "点击了 tip 动作")
                 }
             }
 
