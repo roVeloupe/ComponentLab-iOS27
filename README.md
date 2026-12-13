@@ -102,8 +102,8 @@ struct NativeWebViewDemo: View {
 | 项 | 状态 |
 |---|---|
 | 源码编写 / 括号结构检查 | 已完成（20 个 Swift 文件结构平衡检查通过） |
-| 本机编译 | **未执行**（构建环境为 Linux，无 Xcode；编译结果由 GitHub Actions 给出） |
-| 真机运行 | **未执行** |
-| IPA 产物 | 由 Actions 产出 artifact |
+| 编译 | **已通过** GitHub Actions（macos-15 / Xcode 16，`xcodebuild archive` 无错误） |
+| IPA 产物 | `ComponentLab-unsigned.ipa`，arm64，3.8 MB，含 1024 图标 |
+| 真机运行 | **未执行**（没有设备与签名证书，未做安装验证） |
 
 如果 CI 报编译错误，按日志修 `Sections/` 下对应文件即可；工程用同步文件夹，新增文件不用改 pbxproj。
