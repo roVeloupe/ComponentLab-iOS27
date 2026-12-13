@@ -17,7 +17,7 @@ extension Catalog {
         symbol: "switch.2",
         summary: "全部 SwiftUI 输入控件：按钮、开关、滑块、步进、选择器、日期、颜色、文本输入、菜单、分享、进度与仪表。",
         items: [
-            LabItem("controls.button", "Button", "5 种样式 · 3 种形状 · 5 档尺寸 · role", keywords: ["按钮", "buttonstyle", "bordered"]) { ButtonLabView() },
+            LabItem("controls.button", "Button", "iOS 26/27 玻璃样式 + 经典样式 · 形状 · 尺寸 · role", keywords: ["按钮", "buttonstyle", "glass", "玻璃"]) { ButtonLabView() },
             LabItem("controls.toggle", "Toggle", "switch / button 两种样式 + tint", keywords: ["开关", "togglestyle"]) { ToggleLabView() },
             LabItem("controls.slider", "Slider", "连续 / 步进 / 自定义标签 / 编辑回调", keywords: ["滑块"]) { SliderLabView() },
             LabItem("controls.stepper", "Stepper", "范围 / 步长 / 自定义标签", keywords: ["步进器", "stepper"]) { StepperLabView() },
@@ -41,8 +41,12 @@ private struct ButtonLabView: View {
     @State private var taps = 0
 
     var body: some View {
-        DemoPage("Button", caption: "ButtonStyle × ButtonBorderShape × ControlSize × role，点任意按钮都会写入事件日志。") {
-            DemoCard("样式 Styles", note: "borderedProminent / bordered / borderless / plain") {
+        DemoPage("Button", caption: "iOS 26/27 优先：玻璃按钮（.glass / .glassProminent）在系统 26+ 上由 Liquid Glass 实时渲染；下方保留经典样式用于对照。") {
+            if #available(iOS 26.0, *) {
+                GlassButtonRow(taps: $taps)
+            }
+
+            DemoCard("经典样式 Styles", note: "borderedProminent / bordered / borderless / plain（iOS 13–18）") {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(spacing: 8) {
                         Button("Prominent") { tap("borderedProminent") }
@@ -125,6 +129,77 @@ private struct ButtonLabView: View {
     private func tap(_ style: String) {
         taps += 1
         labLog("Button", "style=\(style) 累计=\(taps)")
+    }
+}
+
+// MARK: - Button（玻璃）
+
+@available(iOS 26.0, *)
+private struct GlassButtonRow: View {
+    @Binding var taps: Int
+    @State private var last = "—"
+
+    var body: some View {
+        DemoCard("iOS 26/27 玻璃样式", note: ".buttonStyle(.glass) / .glassProminent / .glassEffect(.regular.interactive())") {
+            ZStack {
+                LinearGradient(colors: [.pink, .purple, .indigo], startPoint: .topLeading, endPoint: .bottomTrailing)
+
+                VStack(spacing: 14) {
+                    HStack(spacing: 10) {
+                        Button {
+                            taps += 1; last = "glass"
+                            labLog("Button", "glass")
+                        } label: {
+                            Label("Glass", systemImage: "sparkles")
+                        }
+                        .buttonStyle(.glass)
+
+                        Button {
+                            taps += 1; last = "glassProminent"
+                            labLog("Button", "glassProminent")
+                        } label: {
+                            Label("Prominent", systemImage: "bolt.fill")
+                        }
+                        .buttonStyle(.glassProminent)
+                    }
+
+                    HStack(spacing: 10) {
+                        Button {
+                            taps += 1; last = "circle"
+                            labLog("Button", "glass circle")
+                        } label: {
+                            Image(systemName: "heart.fill")
+                        }
+                        .buttonStyle(.glass)
+                        .buttonBorderShape(.circle)
+                        .controlSize(.large)
+
+                        Button {
+                            taps += 1; last = "capsule"
+                            labLog("Button", "glass capsule")
+                        } label: {
+                            Text("Capsule")
+                        }
+                        .buttonStyle(.glass)
+                        .buttonBorderShape(.capsule)
+
+                        Button {
+                            taps += 1; last = "glassEffect"
+                            labLog("Button", "glassEffect interactive")
+                        } label: {
+                            Image(systemName: "play.fill")
+                                .padding(10)
+                        }
+                        .glassEffect(.regular.interactive(), in: .circle)
+                    }
+                }
+                .padding(16)
+            }
+            .frame(height: 170)
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+            LabInfoRow(title: "最近一次", value: last)
+        }
     }
 }
 

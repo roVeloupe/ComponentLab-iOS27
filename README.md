@@ -2,13 +2,13 @@
 
 把 iPhone 上能用的 UI 组件挨个跑一遍：SwiftUI 全量控件与容器、UIKit 控件与手势、Swift Charts（含 3D）、MapKit、AVKit、PhotosUI、WebKit、Core Graphics、WidgetKit，以及 iOS 26 / iOS 27 的新组件。每个页面都可交互，任何操作都会写进「事件日志」（导航栏右上角），用来证明控件在当前系统上真的响应了。
 
-**22 个章节 / 135 个组件页面**，其中 8 页是 iOS 27 专属（需 Xcode 27 打开开关后编译）。完整清单见 [COVERAGE.md](COVERAGE.md)。
+**22 个章节 / 141 个组件页面**，其中 8 页是 iOS 27 专属（需 Xcode 27 打开开关后编译）。完整清单见 [COVERAGE.md](COVERAGE.md)。
 
 ## 章节
 
 | 章节 | 页数 | 关键内容 |
 | --- | --- | --- |
-| 输入与控件 | 14 | Button / Toggle / Slider / Stepper / Picker / DatePicker / ColorPicker / Menu / Link / ProgressView / Gauge / Label… |
+| 输入与控件 | 14 | 玻璃按钮（iOS 26）/ Toggle / Slider / Stepper / Picker / DatePicker / ColorPicker / Menu / Link / ProgressView / Gauge / Label… |
 | 布局与容器 | 8 | Stack / Grid / LazyGrid / ViewThatFits / GeometryReader / safeArea / ScrollView 行为 |
 | 列表与导航 | 9 | List / Form / DisclosureGroup / TabView / NavigationStack / NavigationSplitView / searchable / ScrollViewReader |
 | 绘制与图形 | 6 | Shape / Path / Gradient / MeshGradient / Canvas / TimelineView / 滤镜 / SF Symbols |
@@ -20,12 +20,12 @@
 | 图表 | 5 | Bar / Line / Area / Point / Rule / Sector / 交互 |
 | **现代 SwiftUI（16–18）** | 14 | Tab(18) / zoom 转场 / scrollTransition / visualEffect / TextRenderer / geometryGroup / AnyLayout / 自定义 Layout / TipKit / ImageRenderer / PasteButton / Table / Symbol 动效 |
 | 系统能力 | 6 | 触感 / 无障碍 / 脱敏 / 外观 / fileImporter / 剪贴板 |
-| **灵动岛与小组件** | 6 | Live Activity 启停、灵动岛三态模拟、锁屏卡片、主屏幕小组件、ControlWidget、App Intents |
+| **灵动岛与小组件** | 9 | Live Activity 启停、三态模拟、锁屏卡片、区域解剖、10 种系统场景、交互按钮（LiveActivityIntent）、能力边界、小组件、ControlWidget |
 | UIKit 控件 / 容器 / 绘制 | 10 | UIControl 桥接、UITableView、UICollectionView、UIScrollView、UIImageView、UIGraphicsImageRenderer |
 | **UIKit 补充** | 7 | UIAlertController、UIActivityViewController、UIPickerView、UIRefreshControl、8 种手势识别器、CALayer 动画、UIViewPropertyAnimator |
 | **iOS 26 专属** | 8 | ConcentricRectangle / backgroundExtensionEffect / scrollEdgeEffectStyle / tabBarMinimizeBehavior / ToolbarSpacer / SwiftUI WebView / 富文本 TextEditor / Chart3D |
 | **iOS 27 清单** | 3 | 版本矩阵、iOS 27 变更清单、Liquid Glass 26→27 对比 |
-| 前沿 · Liquid Glass | 2 | glassEffect / GlassEffectContainer / 玻璃按钮 |
+| 前沿 · Liquid Glass | 5 | glassEffect / GlassEffectContainer / 玻璃按钮 / tabViewBottomAccessory / searchToolbarBehavior / glassEffectTransition |
 | **iOS 27 专属（默认关闭）** | 8 | reorderable / swipeActionsContainer / crossFade / alert(item:) / ArrangementView / TabSection / 工具栏优先级 / AsyncImage 缓存 |
 
 ## 工程信息

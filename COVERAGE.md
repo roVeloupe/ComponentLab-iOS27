@@ -1,6 +1,6 @@
 # 组件覆盖清单
 
-共 **22 个章节 / 135 个组件页**。清单由源码中的 `LabItem` 自动提取。
+共 **22 个章节 / 141 个组件页**。清单由源码中的 `LabItem` 自动提取。
 
 ## 输入与控件 
 
@@ -8,7 +8,7 @@
 
 全部 SwiftUI 输入控件：按钮、开关、滑块、步进、选择器、日期、颜色、文本输入、菜单、分享、进度与仪表。
 
-- **Button** — 5 种样式 · 3 种形状 · 5 档尺寸 · role
+- **Button** — iOS 26/27 玻璃样式 + 经典样式 · 形状 · 尺寸 · role
 - **Toggle** — switch / button 两种样式 + tint
 - **Slider** — 连续 / 步进 / 自定义标签 / 编辑回调
 - **Stepper** — 范围 / 步长 / 自定义标签
@@ -189,13 +189,16 @@ Live Activity 三态（展开 / 紧凑 / 极简）、锁屏卡片、主屏幕小
 
 ## 灵动岛 & 锁屏实时活动 
 
-<sub>`island` · 3 页 · DynamicIslandSection.swift</sub>
+<sub>`island` · 6 页 · DynamicIslandSection.swift</sub>
 
-按官方尺寸模拟 compact / minimal / expanded 三态与锁屏卡片；真实形态由 ActivityKit 在系统层绘制。
+按官方尺寸模拟三态、系统场景与锁屏卡片；并说明第三方只能通过 Live Activity 使用灵动岛，来电/充电等由系统独占。
 
 - **灵动岛三态模拟** — compact 126×37 / minimal / expanded 371×160
 - **锁屏实时活动卡片** — LockScreenLiveView 布局与配色
 - **区域解剖** — leading / trailing / center / bottom
+- **系统场景库** — 来电 / 计时 / 音乐 / 导航 / 充电 / 录屏 / 热点 / 隔空投送 / 比分 / 录音
+- **灵动岛交互按钮** — Button(intent:) + LiveActivityIntent
+- **灵动岛能力边界** — push-to-start / frequent updates / 系统独占
 
 ## UIKit 控件 
 
@@ -254,12 +257,15 @@ Core Graphics 位图绘制与 UIKit 弹簧动画，验证两条渲染管线的�
 
 ## 前沿 · iOS 26/27 （Xcode 26+）
 
-<sub>`frontier` · 2 页 · FrontierSection.swift</sub>
+<sub>`frontier` · 5 页 · FrontierSection.swift</sub>
 
-Liquid Glass 玻璃材质、GlassEffectContainer 与玻璃按钮样式；运行期再按 iOS 26 做 #available 判断。
+iOS 26/27 的新设计语言：玻璃材质、GlassEffectContainer、玻璃按钮、标签栏底部配件、搜索栏收起、玻璃转场。
 
 - **Liquid Glass** — glassEffect / GlassEffectContainer / glassEffectID
 - **玻璃按钮** — buttonStyle(.glass) / .glassProminent
+- **标签栏底部配件** — tabViewBottomAccessory（iOS 26）
+- **搜索栏自动收起** — searchToolbarBehavior(.minimize)（iOS 26）
+- **玻璃转场** — glassEffectTransition(.materialize)（iOS 26）
 
 ## iOS 26 专属 （Xcode 26+）
 
@@ -290,20 +296,3 @@ reorderable、swipeActionsContainer、crossFade 转场、alert(item:)、Arrangem
 - **TabSection & 自定义** — TabSection 层级 + tabViewCustomization
 - **工具栏优先级** — visibilityPriority / ToolbarOverflowMenu / topBarPinnedTrailing
 - **AsyncImage 缓存** — asyncImageURLSession / URLRequest
-
-## 需要独立 Target 或真实环境的能力
-
-| 能力 | 现状 | 说明 |
-| --- | --- | --- |
-| 灵动岛 / Live Activity | 已内置 | Widget Extension + ActivityKit；App 内提供三态等比模拟与锁屏卡片预览 |
-| 主屏幕小组件 | 已内置 | WidgetKit `StaticConfiguration`（systemSmall / systemMedium） |
-| 控制中心控件 | 已内置 | iOS 18 `ControlWidget`，点击拉起 App |
-| App Intents / 快捷指令 | 已内置 | `OpenLabIntent` 随扩展编译 |
-| 推送通知 / 键盘扩展 / ARKit / StoreKit 商品页 / 相机 / 麦克风 / 定位 / 蓝牙 / iCloud / Metal / CoreML / AV 编辑 | 未演示 | 需要 entitlement、独立 target 或真机硬件 |
-| Table | iPad 专属 | iPhone 上系统不呈现表格形态 |
-
-## 构建
-
-- `main` 每次 push 触发两条流水线：`macos-15`（Xcode 16.4）与 `macos-26`（Xcode 26.6 / iOS 26 SDK）。
-- 两条都会产出未签名 `ComponentLab-unsigned.ipa`；iOS 26 专属章节只在 Xcode 26 下参与编译。
-- iOS 27 章节默认关闭，需 Xcode 27 + `SWIFT_ACTIVE_COMPILATION_CONDITIONS=IOS27_SDK`。

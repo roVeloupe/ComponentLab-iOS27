@@ -105,9 +105,16 @@ struct ComponentLabLiveActivityWidget: Widget {
                         .foregroundStyle(.cyan)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Text(context.state.progress, format: .percent.precision(.fractionLength(0)))
-                        .font(.headline.monospacedDigit())
+                    HStack(spacing: 8) {
+                        Text(context.state.progress, format: .percent.precision(.fractionLength(0)))
+                            .font(.headline.monospacedDigit())
+                            .foregroundStyle(.cyan)
+                        Button(intent: LabAdvanceIntent()) {
+                            Image(systemName: "plus.circle.fill")
+                        }
+                        .buttonStyle(.plain)
                         .foregroundStyle(.cyan)
+                    }
                 }
                 DynamicIslandExpandedRegion(.center) {
                     Text(context.attributes.title)
@@ -181,6 +188,20 @@ struct OpenLabIntent: AppIntent {
 
     func perform() async throws -> some IntentResult {
         .result()
+    }
+}
+
+/// 灵动岛里的按钮：点击直接推进进度，不打开 App。
+struct LabAdvanceIntent: LiveActivityIntent {
+    static var title: LocalizedStringResource = "推进进度"
+
+    func perform() async throws -> some IntentResult {
+        for activity in Activity<ComponentLabActivityAttributes>.activities {
+            var state = activity.content.state
+            state.progress = min(1, state.progress + 0.1)
+            await activity.update(ActivityContent(state: state, staleDate: nil))
+        }
+        return .result()
     }
 }
 

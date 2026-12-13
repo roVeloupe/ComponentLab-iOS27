@@ -15,10 +15,13 @@ extension Catalog {
         id: "frontier",
         title: "前沿 · iOS 26/27",
         symbol: "sparkles",
-        summary: "Liquid Glass 玻璃材质、GlassEffectContainer 与玻璃按钮样式；运行期再按 iOS 26 做 #available 判断。",
+        summary: "iOS 26/27 的新设计语言：玻璃材质、GlassEffectContainer、玻璃按钮、标签栏底部配件、搜索栏收起、玻璃转场。",
         items: [
             LabItem("frontier.glass", "Liquid Glass", "glassEffect / GlassEffectContainer / glassEffectID", keywords: ["玻璃", "liquid glass", "glasseffect"]) { GlassLabView() },
-            LabItem("frontier.glassbutton", "玻璃按钮", "buttonStyle(.glass) / .glassProminent", keywords: ["玻璃按钮", "glassbutton"]) { GlassButtonLabView() }
+            LabItem("frontier.glassbutton", "玻璃按钮", "buttonStyle(.glass) / .glassProminent", keywords: ["玻璃按钮", "glassbutton"]) { GlassButtonLabView() },
+            LabItem("frontier.tabbottom", "标签栏底部配件", "tabViewBottomAccessory（iOS 26）", keywords: ["tabview", "bottomaccessory", "迷你播放器"]) { TabBottomAccessoryLabView() },
+            LabItem("frontier.searchmin", "搜索栏自动收起", "searchToolbarBehavior(.minimize)（iOS 26）", keywords: ["search", "minimize", "搜索"]) { SearchMinimizeLabView() },
+            LabItem("frontier.morph", "玻璃转场", "glassEffectTransition(.materialize)（iOS 26）", keywords: ["glass", "transition", "materialize"]) { GlassMorphLabView() }
         ]
     )
 }
@@ -177,4 +180,153 @@ private struct GlassButtonContent: View {
         }
     }
 }
+
+// MARK: - TabView bottom accessory
+
+private struct TabBottomAccessoryLabView: View {
+    var body: some View {
+        DemoPage("tabViewBottomAccessory", caption: "iOS 26 起标签栏上方可以挂一个常驻配件（迷你播放器、下载进度等）。") {
+            if #available(iOS 26.0, *) {
+                TabBottomAccessoryContent()
+            } else {
+                ContentUnavailableView("需要 iOS 26", systemImage: "rectangle.bottomthird.inset.filled")
+            }
+        }
+    }
+}
+
+@available(iOS 26.0, *)
+private struct TabBottomAccessoryContent: View {
+    @State private var playing = true
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            DemoCard("迷你播放器", note: "挂在 TabView 上，切换标签时保持存在") {
+                TabView {
+                    Tab("首页", systemImage: "house") {
+                        ScrollView {
+                            VStack(spacing: 8) {
+                                ForEach(0..<12, id: \.self) { index in
+                                    Text("内容 \(index)")
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .padding(12)
+                                        .background(Color(.tertiarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 10))
+                                }
+                            }
+                            .padding()
+                        }
+                    }
+                    Tab("资料库", systemImage: "square.stack") {
+                        Text("资料库").frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
+                }
+                .tabViewBottomAccessory {
+                    HStack(spacing: 10) {
+                        RoundedRectangle(cornerRadius: 6, style: .continuous)
+                            .fill(LinearGradient(colors: [.pink, .orange], startPoint: .top, endPoint: .bottom))
+                            .frame(width: 28, height: 28)
+                            .overlay(Image(systemName: "music.note").font(.caption2).foregroundStyle(.white))
+                        Text("ComponentLab FM")
+                            .font(.caption.weight(.semibold))
+                        Spacer()
+                        Button {
+                            playing.toggle()
+                            labLog("tabViewBottomAccessory", playing ? "play" : "pause")
+                        } label: {
+                            Image(systemName: playing ? "pause.fill" : "play.fill")
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .padding(.horizontal, 12)
+                }
+                .frame(height: 360)
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            }
+        }
+    }
+}
+
+// MARK: - Search minimize
+
+private struct SearchMinimizeLabView: View {
+    @State private var query = ""
+
+    var body: some View {
+        DemoPage("searchToolbarBehavior(.minimize)", caption: "iOS 26 起搜索栏可以随滚动收起成图标，向上滚动再展开。") {
+            if #available(iOS 26.0, *) {
+                NavigationStack {
+                    List(0..<30, id: \.self) { index in
+                        Text("第 \(index) 行")
+                    }
+                    .navigationTitle("搜索收起")
+                    .searchable(text: $query, prompt: "搜索")
+                    .searchToolbarBehavior(.minimize)
+                }
+                .frame(height: 380)
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            } else {
+                ContentUnavailableView("需要 iOS 26", systemImage: "magnifyingglass")
+            }
+        }
+    }
+}
+
+// MARK: - Glass morph
+
+private struct GlassMorphLabView: View {
+    var body: some View {
+        DemoPage("glassEffectTransition", caption: "玻璃元素出现/消失时的材质化转场。") {
+            if #available(iOS 26.0, *) {
+                GlassMorphContent()
+            } else {
+                ContentUnavailableView("需要 iOS 26", systemImage: "circle.dashed")
+            }
+        }
+    }
+}
+
+@available(iOS 26.0, *)
+private struct GlassMorphContent: View {
+    @State private var show = true
+    @Namespace private var namespace
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            DemoCard("materialize") {
+                ZStack {
+                    LinearGradient(colors: [.teal, .blue, .indigo], startPoint: .topLeading, endPoint: .bottomTrailing)
+
+                    GlassEffectContainer(spacing: 20) {
+                        if show {
+                            HStack(spacing: 14) {
+                                Image(systemName: "drop.fill")
+                                    .font(.title2)
+                                    .padding(16)
+                                    .glassEffect(.regular.tint(.cyan), in: .circle)
+                                    .glassEffectID("drop", in: namespace)
+                                Text("玻璃转场")
+                                    .font(.headline)
+                                    .padding(.horizontal, 16)
+                                    .padding(.vertical, 12)
+                                    .glassEffect()
+                                    .glassEffectID("label", in: namespace)
+                            }
+                            .foregroundStyle(.white)
+                            .glassEffectTransition(.materialize)
+                        }
+                    }
+                }
+                .frame(height: 180)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+                Button(show ? "收起" : "出现") {
+                    withAnimation(.spring(duration: 0.5, bounce: 0.25)) { show.toggle() }
+                }
+                .buttonStyle(.bordered)
+                .frame(maxWidth: .infinity)
+            }
+        }
+    }
+}
+
 #endif

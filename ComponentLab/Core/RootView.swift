@@ -27,6 +27,9 @@ struct RootView: View {
                         Text("\(Catalog.sections.count) 个章节 · \(Catalog.totalItemCount) 个组件页面 · 全部可交互，操作会写进事件日志")
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                        Text("运行环境：\(ProcessInfo.processInfo.operatingSystemVersionString) · 构建基线 iOS 26 SDK")
+                            .font(.caption2)
+                            .foregroundStyle(.tertiary)
                     }
                     .padding(.vertical, 4)
                 }
