@@ -25,13 +25,13 @@ extension Catalog {
 // MARK: - 三态模拟
 
 private struct IslandStatesLabView: View {
-    private enum State: String, CaseIterable {
+    private enum IslandForm: String, CaseIterable {
         case compact = "紧凑"
         case minimal = "极简"
         case expanded = "展开"
     }
 
-    @State private var state: State = .compact
+    @State private var state: IslandForm = .compact
     @State private var progress: Double = 0.42
 
     var body: some View {
@@ -58,7 +58,7 @@ private struct IslandStatesLabView: View {
 
             DemoCard("切换") {
                 Picker("形态", selection: $state) {
-                    ForEach(State.allCases, id: \.self) { item in
+                    ForEach(IslandForm.allCases, id: \.self) { item in
                         Text(item.rawValue).tag(item)
                     }
                 }
